@@ -1,0 +1,45 @@
+Here’s a complete, runnable C++ sample program that demonstrates basic syntax, input/output, functions, and error handling.
+This example calculates the sum, difference, product, and quotient of two numbers with proper validation.
+
+#include <iostream>
+#include <limits> // For numeric_limits
+using namespace std;
+
+// Function to safely get a number from the user
+double getNumber(const string &prompt) {
+    double num;
+    while (true) {
+        cout << prompt;
+        cin >> num;
+
+        // Check if input is valid
+        if (cin.fail()) {
+            cin.clear(); // Clear error flag
+            cin.ignore(numeric_limits<streamsize>::max(), '\n'); // Discard invalid input
+            cout << "Invalid input. Please enter a number.\n";
+        } else {
+            return num;
+        }
+    }
+}
+
+int main() {
+    cout << "=== Basic C++ Calculator ===\n";
+
+    // Get two numbers from the user
+    double a = getNumber("Enter first number: ");
+    double b = getNumber("Enter second number: ");
+
+    // Perform operations
+    double sum = a + b;
+    double diff = a - b;
+    double prod = a * b;
+
+    cout << "\nResults:\n";
+    cout << "Sum: " << sum << "\n";
+    cout << "Difference: " << diff << "\n";
+    cout << "Product: " << prod << "\n";
+
+    // Handle division safely
+    if (b != 0) {
+        cout << "Quotient: " << (a / b) << "
